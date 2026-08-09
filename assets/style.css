@@ -1,0 +1,161 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: hsl(317, 58%, 70%);
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+
+/* =========================
+   AGREGAR TAREA
+========================= */
+
+.add-task {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+#inputTarea {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+#btnAgregar {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #333;
+    color: white;
+    cursor: pointer;
+}
+
+#btnAgregar:hover {
+    background-color: #555;
+}
+
+
+/* =========================
+   RESUMEN
+========================= */
+
+.resumen {
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 5px;
+}
+
+.resumen p {
+    margin-bottom: 8px;
+}
+
+
+/* =========================
+   LISTA
+========================= */
+
+.lista {
+    border-top: 1px solid #ddd;
+    padding-top: 25px;
+}
+
+.tarea {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.tarea-info {
+    flex: 1;
+}
+
+.tarea-id {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.tarea-completada {
+    text-decoration: line-through;
+    color: #888;
+}
+
+
+/* =========================
+   BOTONES
+========================= */
+
+.botones {
+    display: flex;
+    gap: 8px;
+}
+
+.botones button {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btnCambiar {
+    background-color: #ddd;
+}
+
+.btnEliminar {
+    background-color: #333;
+    color: white;
+}
+
+.botones button:hover {
+    opacity: 0.8;
+}
+
+
+/* =========================
+   CELULAR
+========================= */
+
+@media (max-width: 600px) {
+
+    .add-task {
+        flex-direction: column;
+    }
+
+    .tarea {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .botones {
+        width: 100%;
+    }
+}
