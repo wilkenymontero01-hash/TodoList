@@ -37,30 +37,13 @@ todo-list/
 ├── README.md
 │
 └── assets/
-    ├── css/
+    ├
     │   └── style.css
     │
-    └── js/
-        └── script.js
+    └─
+        └── app.js
 ```
 
-## 💻 Instalación y uso
-
-1. Clona este repositorio:
-
-```bash
-git clone URL-DE-TU-REPOSITORIO
-```
-
-2. Entra en la carpeta:
-
-```bash
-cd todo-list
-```
-
-3. Abre el archivo `index.html` en tu navegador.
-
-No se necesita instalar ninguna dependencia.
 
 ## 🎯 Objetivo del proyecto
 
