@@ -73,6 +73,7 @@ Durante el desarrollo de este proyecto se practicó:
 * Actualización dinámica de información en pantalla.
 * Manejo de estados de las tareas.
 
+Ver pagina aqui:https://wilkenymontero01-hash.github.io/TodoList/
 ## 👩‍💻 Autora
 
 **Wilkeny Montero**
