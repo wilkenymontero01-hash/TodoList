@@ -1,69 +1,83 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Todo List</title>
-
-    <link rel="stylesheet" href="assets/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo List | Wilkeny Montero</title>
+  <meta name="description" content="Lista de tareas con prioridades, fechas límite, filtros, búsqueda, orden por arrastre, deshacer y guardado automático en el navegador.">
+  <meta name="theme-color" content="#14112b">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
-
 <body>
+  <div class="fondo" aria-hidden="true"></div>
+  <main class="app">
+    <header class="cab">
+      <div>
+        <p class="fecha" id="fecha"></p>
+        <h1>Mis tareas</h1>
+      </div>
+      <div class="cab-r">
+        <button id="tema" class="icon" type="button" aria-label="Cambiar tema claro u oscuro">☀</button>
+      </div>
+    </header>
 
-    <main class="container">
+    <section class="resumen" aria-label="Resumen">
+      <div class="anillo" role="img" aria-label="Progreso">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" class="pista"/><circle id="arco" cx="22" cy="22" r="18" class="arco" pathLength="100"/></svg>
+        <b id="pct">0%</b>
+      </div>
+      <dl class="datos">
+        <div><dt>Total de tareas</dt><dd id="totalTareas">0</dd></div>
+        <div><dt>Tareas realizadas</dt><dd id="tareasRealizadas">0</dd></div>
+        <div><dt>Pendientes</dt><dd id="pendientes">0</dd></div>
+      </dl>
+    </section>
 
-        <h1>Todo List</h1>
+    <form id="form" class="nueva" autocomplete="off">
+      <input id="inputTarea" type="text" placeholder="¿Qué tienes que hacer?" maxlength="120" aria-label="Nueva tarea" required>
+      <div class="nueva-extra">
+        <label class="mini"><span>Prioridad</span>
+          <select id="prio"><option value="media">Media</option><option value="alta">Alta</option><option value="baja">Baja</option></select>
+        </label>
+        <label class="mini"><span>Fecha límite</span><input id="fechaLim" type="date"></label>
+        <button id="btnAgregar" type="submit" class="primario">Agregar tarea</button>
+      </div>
+      <p id="aviso" class="aviso" role="status"></p>
+    </form>
 
-        <!-- Agregar tarea -->
-        <section class="add-task">
+    <div class="barra">
+      <div class="filtros" role="group" aria-label="Filtrar tareas" id="filtros">
+        <button type="button" data-f="todas" class="on">Todas <i id="c-todas">0</i></button>
+        <button type="button" data-f="pendientes">Pendientes <i id="c-pend">0</i></button>
+        <button type="button" data-f="hechas">Hechas <i id="c-hechas">0</i></button>
+      </div>
+      <div class="herr">
+        <input id="buscar" type="search" placeholder="Buscar…" aria-label="Buscar tareas">
+        <select id="orden" aria-label="Ordenar tareas">
+          <option value="manual">Orden manual</option>
+          <option value="prioridad">Por prioridad</option>
+          <option value="fecha">Por fecha límite</option>
+        </select>
+      </div>
+    </div>
 
-            <input
-                type="text"
-                id="inputTarea"
-                placeholder="Nueva tarea"
-            >
+    <section aria-labelledby="t-lista">
+      <h2 id="t-lista" class="sr">Lista de tareas</h2>
+      <ul id="listaTareas" class="lista"></ul>
+      <div id="vacio" class="vacio" hidden></div>
+    </section>
 
-            <button id="btnAgregar">
-                Agregar tarea
-            </button>
+    <footer class="pie">
+      <button id="limpiar" type="button" class="link">Borrar las hechas</button>
+      <span class="sep">·</span>
+      <button id="exportar" type="button" class="link">Exportar</button>
+      <span class="sep">·</span>
+      <label class="link">Importar<input id="importar" type="file" accept="application/json" hidden></label>
+      <span class="atajos">Atajos: <kbd>/</kbd> buscar · <kbd>N</kbd> nueva · <kbd>Esc</kbd> cancelar</span>
+    </footer>
+  </main>
 
-        </section>
-
-
-        <!-- Resumen -->
-        <section class="resumen">
-
-            <h2>Resumen</h2>
-
-            <p>
-                Total de tareas:
-                <span id="totalTareas">0</span>
-            </p>
-
-            <p>
-                Tareas realizadas:
-                <span id="tareasRealizadas">0</span>
-            </p>
-
-        </section>
-
-
-        <!-- Lista -->
-        <section class="lista">
-
-            <h2>Mis tareas</h2>
-
-            <div id="listaTareas"></div>
-
-        </section>
-
-    </main>
-
-
-    <script src="assets/app.js"></script>
-
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden><span></span><button type="button">Deshacer</button></div>
+  <script type="module" src="assets/app.js"></script>
 </body>
-
 </html>

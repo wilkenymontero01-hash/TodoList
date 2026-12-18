@@ -1,81 +1,48 @@
 # 📝 Todo List
 
-Aplicación web de lista de tareas desarrollada con **HTML, CSS y JavaScript** como parte del desafío de **Desafío Latam**.
+Lista de tareas con prioridades, fechas límite, filtros, búsqueda, orden por arrastre y guardado automático. Parte del desafío de Desafío Latam y llevada mucho más lejos.
 
-El proyecto permite agregar, eliminar y marcar tareas como completadas, manteniendo un resumen actualizado de las tareas existentes y realizadas.
+👉 **Ver en vivo:** https://wilkenymontero01-hash.github.io/TodoList/
 
-## 🚀 Funcionalidades
+## ✨ Qué incluye
 
-* ➕ Agregar nuevas tareas.
-* 🗑️ Eliminar tareas.
-* ✅ Marcar tareas como completadas.
-* 🔢 Mostrar el total de tareas.
-* 📊 Mostrar el total de tareas realizadas.
-* 🔄 Actualizar dinámicamente la lista y el resumen.
-* 📋 Iniciar con tres tareas predeterminadas.
-* 📱 Diseño adaptable a dispositivos móviles.
+- Agregar, **editar** (doble click o ✎), completar y eliminar tareas, con **deshacer**.
+- Resumen con total, realizadas, pendientes y **anillo de progreso**.
+- **Prioridad** (alta, media, baja) y **fecha límite** con aviso de «vencida».
+- Filtros (todas, pendientes, hechas), **búsqueda** y orden (manual, por prioridad o por fecha).
+- **Arrastrar y soltar** para ordenar manualmente.
+- Guardado en `localStorage`, exportar/importar JSON y atajos de teclado (`/`, `N`, `Esc`).
+- Tema claro/oscuro, mensajes de estado vacío y accesibilidad (roles `checkbox`, `aria-live`).
 
-## 🛠️ Tecnologías utilizadas
+## 🛠️ Tecnologías
 
-* HTML5
-* CSS3
-* JavaScript
-* DOM
-* Arrays
-* Objetos
-* `forEach()`
-* `filter()`
-* `find()`
-* `addEventListener()`
+HTML5 · CSS3 · JavaScript (módulos ES, DOM, arrays de objetos, `filter`, `find`, `Drag and Drop`, `localStorage`)
 
-## 📂 Estructura del proyecto
+Sin frameworks ni dependencias externas: se abre directamente desde GitHub Pages.
+
+## 📂 Estructura
 
 ```text
-todo-list/
-│
-├── index.html
-├── README.md
-│
-└── assets/
-    ├
-    │   └── style.css
-    │
-    └─
-        └── app.js
+index.html
+assets/
+├── style.css
+└── app.js
 ```
 
+## ▶️ Probarlo en tu computador
 
-## 🎯 Objetivo del proyecto
+Como usa módulos de JavaScript, ábrelo con un servidor local (no con doble click):
 
-El objetivo de este desafío es practicar la manipulación del DOM y la creación de elementos dinámicamente utilizando JavaScript.
-
-Las tareas se almacenan en un arreglo de objetos con la siguiente estructura:
-
-```javascript
-{
-    id: 1,
-    descripcion: "Estudiar JavaScript",
-    completado: false
-}
+```bash
+python3 -m http.server 8000
+# luego entra a http://localhost:8000
 ```
 
-El estado de cada tarea puede cambiar entre pendiente y completada.
+## 📝 Notas
 
-## 📚 Aprendizajes
+- El estado vive en un arreglo de objetos `{ id, descripcion, completado, prioridad, limite }` y la pantalla se vuelve a pintar a partir de él.
+- Las tres tareas del desafío original aparecen la primera vez que se abre la app.
 
-Durante el desarrollo de este proyecto se practicó:
-
-* Manipulación del DOM.
-* Creación dinámica de elementos HTML.
-* Manejo de eventos.
-* Uso de arrays de objetos.
-* Métodos de arrays.
-* Actualización dinámica de información en pantalla.
-* Manejo de estados de las tareas.
-
-Ver pagina aqui:https://wilkenymontero01-hash.github.io/TodoList/
 ## 👩‍💻 Autora
 
-**Wilkeny Montero**
-
-Proyecto realizado como parte del aprendizaje de desarrollo web.
+**Wilkeny Montero** · [GitHub](https://github.com/wilkenymontero01-hash) · [LinkedIn](https://www.linkedin.com/in/wilkeny-montero-per%C3%A9z-9281b6388)
